@@ -19,7 +19,23 @@ class TraveListingViewModel(val getAllListingUseCase: GetAllListingUseCase) : Vi
 
     private fun loadTravelListings() {
         viewModelScope.launch {
-            _uiState.value = _uiState.value.copy(isLoading = true, errorMessage = null, listings = emptyList())
+            _uiState.value =
+                _uiState.value.copy(isLoading = true, errorMessage = null, listings = emptyList())
+            try {
+                getAllListingUseCase.execute().collect { listings ->
+                    _uiState.value = _uiState.value.copy(
+                        listings = listings,
+                        isLoading = false,
+                        errorMessage = null
+                    )
+                }
+            } catch (e: Exception) {
+                _uiState.value = _uiState.value.copy(
+                    listings = emptyList(),
+                    isLoading = false,
+                    errorMessage = "Failed to load listings"
+                )
+            }
         }
     }
 }
