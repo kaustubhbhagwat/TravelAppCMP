@@ -5,5 +5,5 @@ import kotlinx.coroutines.flow.Flow
 
 interface ListingRepository {
     fun getAllListing(): Flow<List<TravelListing>>
-    fun getListingById(): Flow<TravelListing?>
+    fun getListingById(id: String): Flow<TravelListing?>
 }

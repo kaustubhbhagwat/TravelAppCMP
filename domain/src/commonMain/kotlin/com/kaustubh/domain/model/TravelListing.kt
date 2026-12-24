@@ -5,7 +5,7 @@ data class TravelListing(
     val title: String,
     val description: String,
     val location: String,
-    val imgUrl: String,
+    val imageUrl: String,
     val pricePerNight: Double,
     val rating: Double,
     val amenities: List<String> = emptyList(),
