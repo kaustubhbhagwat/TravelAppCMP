@@ -54,6 +54,9 @@ kotlin {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.lifecycle.viewmodelCompose)
             implementation(libs.androidx.lifecycle.runtimeCompose)
+            implementation(project(":data"))
+            implementation(project(":domain"))
+            implementation(project(":presentation"))
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)

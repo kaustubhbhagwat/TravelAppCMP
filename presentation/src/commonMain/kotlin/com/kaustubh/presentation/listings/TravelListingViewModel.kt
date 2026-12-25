@@ -7,7 +7,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 
-class TraveListingViewModel(val getAllListingUseCase: GetAllListingUseCase) : ViewModel() {
+class TravelListingViewModel(val getAllListingUseCase: GetAllListingUseCase) : ViewModel() {
 
     private val _uiState = MutableStateFlow(TraveListingUiState())
     val uiState = _uiState.asStateFlow()
