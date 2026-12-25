@@ -15,9 +15,6 @@ import com.kaustubh.presentation.listings.TravelListingViewModel
 @Preview
 fun App() {
     MaterialTheme {
-        val viewModel = viewModel {
-            TravelListingViewModel(GetAllListingUseCase(ListingRepositoryImpl(DummyDataSource())))
-        }
-        TravelListingScreen(viewModel)
+        TravelListingScreen()
     }
 }

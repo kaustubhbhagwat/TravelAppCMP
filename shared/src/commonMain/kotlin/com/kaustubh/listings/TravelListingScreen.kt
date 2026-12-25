@@ -12,9 +12,10 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.kaustubh.domain.model.TravelListing
 import com.kaustubh.presentation.listings.TravelListingViewModel
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun TravelListingScreen(viewModel: TravelListingViewModel) {
+fun TravelListingScreen(viewModel: TravelListingViewModel = koinViewModel()) {
     Scaffold {
         val listingState = viewModel.uiState.collectAsStateWithLifecycle()
         LazyColumn(modifier = Modifier.padding(it)) {

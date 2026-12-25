@@ -47,6 +47,8 @@ kotlin {
                 implementation(libs.kotlin.stdlib)
                 implementation(project (":domain"))
                 implementation(libs.kotlinx.coroutines.core)
+                implementation(libs.koin.core)
+
                 // Add KMP dependencies here
             }
         }
