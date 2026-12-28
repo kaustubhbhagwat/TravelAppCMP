@@ -11,6 +11,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
@@ -20,6 +21,7 @@ import androidx.compose.material3.TextField
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -56,13 +58,35 @@ fun LoginScreen() {
             TravenorSpacer(26.dp)
 
             TravenorTextField(
-                value = "Email Address", onValueChange = {},
+                value = "", onValueChange = {},
                 modifier = Modifier,
                 placeholder = {
                     Text(
                         "Email Address",
                         fontSize = 12.sp,
                         color = MaterialTheme.colorScheme.onBackground.copy(0.7f)
+                    )
+                }
+            )
+
+            TravenorSpacer(20.dp)
+
+            TravenorTextField(
+                value = "" , onValueChange = {},
+                modifier = Modifier,
+                placeholder = {
+                    Text(
+                        "Password",
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onBackground.copy(0.7f)
+                    )
+                },
+                visualTransformation = PasswordVisualTransformation(),
+
+                trailingIcon ={
+                    Image(
+                        imageVector = Icons.Default.Visibility,
+                        contentDescription = "Password"
                     )
                 }
             )
