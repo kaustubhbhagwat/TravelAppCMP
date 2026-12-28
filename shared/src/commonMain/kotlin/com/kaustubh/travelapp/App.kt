@@ -10,11 +10,12 @@ import com.kaustubh.data.repository.ListingRepositoryImpl
 import com.kaustubh.domain.usecase.GetAllListingUseCase
 import com.kaustubh.listings.TravelListingScreen
 import com.kaustubh.presentation.listings.TravelListingViewModel
+import com.kaustubh.ui.LoginScreen
 
 @Composable
 @Preview
 fun App() {
     MaterialTheme {
-        TravelListingScreen()
+        LoginScreen()
     }
 }
