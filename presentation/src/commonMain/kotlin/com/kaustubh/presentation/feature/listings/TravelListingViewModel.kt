@@ -1,4 +1,4 @@
-package com.kaustubh.presentation.listings
+package com.kaustubh.presentation.feature.listings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope

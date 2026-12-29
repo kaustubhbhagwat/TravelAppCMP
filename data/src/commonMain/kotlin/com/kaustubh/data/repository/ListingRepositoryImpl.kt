@@ -1,6 +1,6 @@
 package com.kaustubh.data.repository
 
-import com.kaustubh.data.DummyDataSource
+import com.kaustubh.data.datasource.DummyDataSource
 import com.kaustubh.data.mappers.TravelListingMapper
 import com.kaustubh.domain.model.TravelListing
 import com.kaustubh.domain.repository.ListingRepository

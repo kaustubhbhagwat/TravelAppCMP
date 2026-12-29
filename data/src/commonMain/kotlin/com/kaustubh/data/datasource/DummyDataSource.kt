@@ -1,4 +1,4 @@
-package com.kaustubh.data
+package com.kaustubh.data.datasource
 
 import com.kaustubh.data.model.TravelListingDTO
 import kotlinx.coroutines.flow.MutableStateFlow
