@@ -1,10 +1,11 @@
-package com.kaustubh.ui
+package com.kaustubh.ui.signin
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
@@ -100,14 +101,18 @@ fun LoginScreen() {
                     )
                 }
             )
-
-            TextButton(onClick = {}, modifier = Modifier.fillMaxWidth().padding(16.dp)) {
-                Text(
-                    "Forgot Password",
-                    modifier = Modifier.fillMaxWidth(),
-                    textAlign = TextAlign.End,
-                    color = MaterialTheme.colorScheme.primary
-                )
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                Spacer(modifier = Modifier.weight(1f))
+                TextButton(onClick = {}, modifier = Modifier.padding(16.dp)) {
+                    Text(
+                        "Forgot Password",
+                        modifier = Modifier,
+                        textAlign = TextAlign.End,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                }
             }
 
             Button(
@@ -129,7 +134,7 @@ fun LoginScreen() {
                 )
 
                 TextButton(onClick = {}) {
-                    Text("Sign Up", color = MaterialTheme.colorScheme.onSurface)
+                    Text("Sign Up", color = MaterialTheme.colorScheme.primary)
                 }
             }
         }

@@ -29,7 +29,7 @@ fun TravenorCirCleImageButton(
             .clickable {
                 onClick()
             }
-            .padding(8.dp)
+            .padding(12.dp)
 
     )
 }

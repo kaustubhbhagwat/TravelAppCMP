@@ -45,14 +45,19 @@ fun TravenorTextField(
     interactionSource: MutableInteractionSource? = null,
     shape: Shape = RoundedCornerShape(16.dp),
     colors: TextFieldColors = OutlinedTextFieldDefaults.colors(
-        focusedBorderColor = MaterialTheme.colorScheme.surfaceVariant.copy(0.2f),
-        unfocusedLabelColor = MaterialTheme.colorScheme.surfaceVariant.copy(0.2f)
+        focusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f),
+        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f),
+        focusedBorderColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f),
+        unfocusedBorderColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.2f),
     ),
 ) {
     OutlinedTextField(
-        value = value, onValueChange = onValueChange,
-        modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(16.dp))
-            .background(MaterialTheme.colorScheme.surfaceVariant.copy(0.2f)),
+        value = value,
+        onValueChange = onValueChange,
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(horizontal = 16.dp),
+        shape = shape,
         colors = colors,
         placeholder = placeholder
     )
