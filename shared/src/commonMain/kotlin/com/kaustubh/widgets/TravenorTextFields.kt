@@ -49,7 +49,6 @@ fun TravenorTextField(
         unfocusedLabelColor = MaterialTheme.colorScheme.surfaceVariant.copy(0.2f)
     ),
 ) {
-
     OutlinedTextField(
         value = value, onValueChange = onValueChange,
         modifier = modifier.fillMaxWidth().padding(horizontal = 16.dp).clip(RoundedCornerShape(16.dp))

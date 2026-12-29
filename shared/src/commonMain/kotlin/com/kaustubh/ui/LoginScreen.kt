@@ -1,27 +1,37 @@
 package com.kaustubh.ui
 
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Visibility
+import androidx.compose.material.icons.filled.VisibilityOff
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonColors
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextField
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
@@ -32,6 +42,8 @@ import com.kaustubh.widgets.TravenorTextField
 
 @Composable
 fun LoginScreen() {
+
+    var passwordVisibility by remember { mutableStateOf(false) }
 
     Scaffold {
         Column(modifier = Modifier.fillMaxSize().padding(it)) {
@@ -72,7 +84,7 @@ fun LoginScreen() {
             TravenorSpacer(20.dp)
 
             TravenorTextField(
-                value = "" , onValueChange = {},
+                value = "", onValueChange = {},
                 modifier = Modifier,
                 placeholder = {
                     Text(
@@ -81,16 +93,53 @@ fun LoginScreen() {
                         color = MaterialTheme.colorScheme.onBackground.copy(0.7f)
                     )
                 },
-                visualTransformation = PasswordVisualTransformation(),
-
-                trailingIcon ={
+                visualTransformation = if (passwordVisibility) VisualTransformation.None else PasswordVisualTransformation(),
+                trailingIcon = {
                     Image(
-                        imageVector = Icons.Default.Visibility,
-                        contentDescription = "Password"
+                        imageVector = if (!passwordVisibility) Icons.Default.Visibility else Icons.Default.VisibilityOff,
+                        contentDescription = "Password Icon",
+                        modifier = Modifier.size(48.dp).padding(12.dp).clickable {
+                            passwordVisibility = !passwordVisibility
+                        }
                     )
                 }
             )
+
+            TextButton(onClick = {}, modifier = Modifier.fillMaxWidth().padding(16.dp)) {
+                Text(
+                    "Forgot Password",
+                    modifier = Modifier.fillMaxWidth(),
+                    textAlign = TextAlign.End,
+                    color = MaterialTheme.colorScheme.primary
+                )
+            }
+
+            Button(
+                onClick = {},
+                modifier = Modifier.fillMaxWidth().padding(12.dp),
+                shape = RoundedCornerShape(12.dp),
+            ) {
+                Text("Sign In", modifier = Modifier.padding(vertical = 8.dp))
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+                horizontalArrangement = Arrangement.Center,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Text(
+                    "Don't Have an account",
+                    color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.7f)
+                )
+
+                TextButton(onClick = {}) {
+                    Text("Sign Up", color = MaterialTheme.colorScheme.onSurface)
+                }
+
+            }
         }
+
+
     }
 }
 
