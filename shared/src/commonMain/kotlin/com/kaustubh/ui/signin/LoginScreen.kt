@@ -1,5 +1,6 @@
 package com.kaustubh.ui.signin
 
+import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -16,11 +17,13 @@ import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.VisibilityOff
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -33,16 +36,25 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.kaustubh.presentation.feature.signin.SignInViewModel
 import com.kaustubh.widgets.TravenorCirCleImageButton
 import com.kaustubh.widgets.TravenorSpacer
 import com.kaustubh.widgets.TravenorTextField
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
-fun LoginScreen() {
+fun LoginScreen(viewModel: SignInViewModel= koinViewModel()) {
+
+    val uiState = viewModel.uiState.collectAsState()
+    val email = viewModel.email.collectAsState()
+    val password = viewModel.password.collectAsState()
 
     var passwordVisibility by remember { mutableStateOf(false) }
 
     Scaffold {
+        uiState.value.user?.let {
+            Text("Hello ${it.firstName + it.lastName}")
+        }
         Column(modifier = Modifier.fillMaxSize().padding(it)) {
             TravenorSpacer(16.dp)
             TravenorCirCleImageButton(
@@ -67,7 +79,7 @@ fun LoginScreen() {
             TravenorSpacer(26.dp)
 
             TravenorTextField(
-                value = "", onValueChange = {},
+                value = email.value, onValueChange = { viewModel.onEmailChange(it) },
                 modifier = Modifier,
                 placeholder = {
                     Text(
@@ -81,7 +93,7 @@ fun LoginScreen() {
             TravenorSpacer(20.dp)
 
             TravenorTextField(
-                value = "", onValueChange = {},
+                value = password.value, onValueChange = { viewModel.onPasswordChange(it) },
                 modifier = Modifier,
                 placeholder = {
                     Text(
@@ -115,12 +127,27 @@ fun LoginScreen() {
                 }
             }
 
+            AnimatedVisibility(uiState.value.isLoading) {
+                CircularProgressIndicator()
+            }
+
             Button(
-                onClick = {},
+                onClick = { viewModel.signIn() },
                 modifier = Modifier.fillMaxWidth().padding(12.dp),
                 shape = RoundedCornerShape(12.dp),
+                enabled = !uiState.value.isLoading
             ) {
                 Text("Sign In", modifier = Modifier.padding(vertical = 8.dp))
+            }
+
+            uiState.value.errorMessage?.let {
+                Text(
+                    text = it,
+                    color = MaterialTheme.colorScheme.error,
+                    modifier = Modifier.fillMaxWidth()
+                        .padding(16.dp),
+                    textAlign = TextAlign.Center
+                )
             }
 
             Row(

@@ -10,6 +10,7 @@ import com.kaustubh.ui.signin.LoginScreen
 @Preview
 fun App() {
     MaterialTheme {
+
         LoginScreen()
     }
 }

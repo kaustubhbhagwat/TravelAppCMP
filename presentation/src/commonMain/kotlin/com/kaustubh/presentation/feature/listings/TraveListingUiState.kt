@@ -1,4 +1,4 @@
-package com.kaustubh.presentation.listings
+package com.kaustubh.presentation.feature.listings
 
 import com.kaustubh.domain.model.TravelListing
 
